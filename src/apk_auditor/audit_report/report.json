@@ -1,0 +1,51 @@
+{
+  "apk_info": {
+    "package": "com.fox2code.mmm",
+    "version": "1.1.0",
+    "min_sdk": 23,
+    "target_sdk": 33,
+    "permissions": [
+      "android.permission.RECEIVE_BOOT_COMPLETED",
+      "android.permission.FOREGROUND_SERVICE",
+      "android.permission.WAKE_LOCK",
+      "android.permission.READ_EXTERNAL_STORAGE",
+      "android.permission.ACCESS_NETWORK_STATE",
+      "com.fox2code.mmm.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+      "android.permission.INTERNET"
+    ],
+    "activities": [
+      "com.fox2code.mmm.utils.ZipFileOpener",
+      "com.fox2code.mmm.markdown.MarkdownActivity",
+      "com.fox2code.mmm.androidacy.AndroidacyActivity",
+      "com.fox2code.mmm.settings.SettingsActivity",
+      "com.fox2code.mmm.MainActivity",
+      "com.fox2code.mmm.installer.InstallerActivity"
+    ],
+    "debuggable": false
+  },
+  "vulnerabilities": [
+    {
+      "name": "Exported Activities",
+      "description": "3 exported activities.",
+      "severity": "low",
+      "details": {
+        "count": 3
+      },
+      "mitigation": "Set exported=false unless needed."
+    }
+  ],
+  "secrets": [
+    {
+      "type": "password",
+      "value": "password: ...",
+      "file_path": "classes.dex",
+      "line": null,
+      "confidence": 0.8
+    }
+  ],
+  "summary": {
+    "total_vulns": 1,
+    "high_critical": 0,
+    "total_secrets": 1
+  }
+}

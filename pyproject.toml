@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "apk-auditor"
+version = "0.1.0"
+description = "Python CLI for auditing APKs: security vulns, hardcoded secrets, Frida patching"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+  {name = "Cline", email = "cline@example.com"},
+]
+dependencies = [
+    "androguard>=3.4.0a1",
+    "typer[all]>=0.12.1",
+    "pydantic>=2.9.2",
+    "rich>=13.9.3",
+    "requests>=2.32.3",
+    "detect-secrets>=1.5.0",
+    "lxml>=5.3.0",
+]
+
+[project.scripts]
+apk_auditor = "apk_auditor.cli:app"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.3",
+    "pytest-cov>=5.0.0",
+    "mypy>=1.11.2",
+    "black>=24.8.0",
+    "ruff>=0.6.8",
+]
